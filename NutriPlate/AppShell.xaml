@@ -9,6 +9,27 @@
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="MainPage"
+        Shell.FlyoutItemIsVisible="False"/>
 
+    <ShellContent
+        Title="Nutritional Profile"
+        ContentTemplate="{DataTemplate local:NutritionalProfilePage}"
+        Route="NutritionalProfile"
+         />
+    <ShellContent
+        Title="Foods"
+        ContentTemplate="{DataTemplate local:FoodsPage}"
+        Route="FoodsPage"
+         />
+    <ShellContent
+        Title="Meals"
+        ContentTemplate="{DataTemplate local:MealsPage}"
+        Route="MealsPage"
+         />
+    <ShellContent
+        Title="Meal planner"
+        ContentTemplate="{DataTemplate local:MealPlannerPage}"
+        Route="MealsPlannerPage"
+         />
 </Shell>

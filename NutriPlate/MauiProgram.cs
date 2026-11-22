@@ -1,4 +1,7 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
+#if MAUI_DEVFLOW
+using Microsoft.Maui.DevFlow.Agent;
+#endif
 
 namespace NutriPlate;
 
@@ -15,6 +18,17 @@ public static class MauiProgram
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
 			});
 
+		builder.Services.AddTransient<AuthPage>();
+
+		builder.Services.AddSingleton(_ => new Supabase.Client(
+			"https://qmvduxajjbhzuhtbmiza.supabase.co",
+			"sb_publishable_v-LIxllxtS0nQSLhfSvtJQ_RnrGLRLj",
+			new Supabase.SupabaseOptions { AutoConnectRealtime = true }));
+
+#if MAUI_DEVFLOW
+		builder.AddMauiDevFlowAgent();
+#endif
+
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
@@ -22,3 +36,4 @@ public static class MauiProgram
 		return builder.Build();
 	}
 }
+
