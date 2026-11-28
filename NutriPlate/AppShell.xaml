@@ -4,7 +4,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:NutriPlate"
-    Title="NutriPlate">
+    Title="NutriPlate"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
         Title="Home"
@@ -16,20 +17,24 @@
         Title="Nutritional Profile"
         ContentTemplate="{DataTemplate local:NutritionalProfilePage}"
         Route="NutritionalProfile"
-         />
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False" />
     <ShellContent
         Title="Foods"
         ContentTemplate="{DataTemplate local:FoodsPage}"
         Route="FoodsPage"
-         />
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False" />
     <ShellContent
         Title="Meals"
         ContentTemplate="{DataTemplate local:MealsPage}"
         Route="MealsPage"
-         />
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False" />
     <ShellContent
         Title="Meal planner"
         ContentTemplate="{DataTemplate local:MealPlannerPage}"
         Route="MealsPlannerPage"
-         />
+        Shell.FlyoutItemIsVisible="False"
+        Shell.NavBarIsVisible="False" />
 </Shell>

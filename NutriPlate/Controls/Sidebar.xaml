@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NutriPlate.Controls.Sidebar"
+             BackgroundColor="#EDF1E8">
+    <ContentView.Resources>
+        <Style x:Key="SidebarButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Transparent" />
+            <Setter Property="TextColor" Value="Black" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Padding" Value="16,12" />
+        </Style>
+    </ContentView.Resources>
+    <Grid RowDefinitions="Auto,*,Auto" Padding="12,28,12,12">
+        <VerticalStackLayout Padding="12,0,12,24" Spacing="4">
+            <Label Text="Nutriplate" TextColor="#315D45" FontFamily="OpenSansSemibold" FontSize="23" />
+            <Label Text="Your nutrition" TextColor="#596B5D" FontSize="13" />
+        </VerticalStackLayout>
+        <VerticalStackLayout Grid.Row="1" Spacing="6">
+            <Button x:Name="ProfileButton" Text="Nutritional Profile" Style="{StaticResource SidebarButton}" Clicked="OnNavigateClicked" CommandParameter="NutritionalProfile" />
+            <Button x:Name="FoodsButton" Text="Foods" Style="{StaticResource SidebarButton}" Clicked="OnNavigateClicked" CommandParameter="FoodsPage" />
+            <Button x:Name="MealsButton" Text="Meals" Style="{StaticResource SidebarButton}" Clicked="OnNavigateClicked" CommandParameter="MealsPage" />
+            <Button x:Name="PlannerButton" Text="Meal planner" Style="{StaticResource SidebarButton}" Clicked="OnNavigateClicked" CommandParameter="MealsPlannerPage" />
+        </VerticalStackLayout>
+        <Button Grid.Row="2" x:Name="LogoutButton" Text="Log out" Style="{StaticResource SidebarButton}" Clicked="OnLogoutClicked" />
+    </Grid>
+</ContentView>

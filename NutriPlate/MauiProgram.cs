@@ -23,7 +23,7 @@ public static class MauiProgram
 		builder.Services.AddSingleton(_ => new Supabase.Client(
 			"https://qmvduxajjbhzuhtbmiza.supabase.co",
 			"sb_publishable_v-LIxllxtS0nQSLhfSvtJQ_RnrGLRLj",
-			new Supabase.SupabaseOptions { AutoConnectRealtime = true }));
+			new Supabase.SupabaseOptions { AutoConnectRealtime = true, AutoRefreshToken = true, SessionHandler = new Services.SecureSessionPersistence() }));
 
 #if MAUI_DEVFLOW
 		builder.AddMauiDevFlowAgent();

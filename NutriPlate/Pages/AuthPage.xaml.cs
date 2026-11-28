@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
 namespace NutriPlate;
@@ -34,9 +33,9 @@ public partial class AuthPage : ContentPage
         ErrorLabel.IsVisible = false;
     }
 
-    private void OnSwitchClicked(object sender, EventArgs e) => SetMode(!isRegister);
+    private void OnSwitchClicked(object? sender, EventArgs e) => SetMode(!isRegister);
 
-    private async void OnSubmitClicked(object sender, EventArgs e)
+    private async void OnSubmitClicked(object? sender, EventArgs e)
     {
         if (isSubmitting) return;
 
