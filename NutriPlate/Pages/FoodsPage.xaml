@@ -3,13 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:NutriPlate.Controls"
              x:Class="NutriPlate.FoodsPage"
+             xmlns:viewmodels="clr-namespace:NutriPlate.ViewModels"
+             xmlns:models="clr-namespace:NutriPlate.Models"
+             x:DataType="viewmodels:FoodsViewModel"
              Title="Foods"
              Background="#F8F7F1">
     <Grid ColumnDefinitions="240,*">
         <controls:Sidebar CurrentRoute="FoodsPage" />
         <ContentView Grid.Column="1">
-            <Grid>
-                <Label Text="foods page" TextColor="#596B5D" FontSize="16" Margin="0,0,0,12" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+            <Grid Padding="32" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+                <Label Text="Foods"
+           FontSize="28"
+           FontFamily="OpenSansSemibold"
+           TextColor="#253D30" />
+
+                <ActivityIndicator Grid.Row="1"
+                       IsRunning="{Binding IsLoading}"
+                       IsVisible="{Binding IsLoading}"
+                       Color="#315D45" />
+
+                <Label Grid.Row="2"
+           Text="{Binding ErrorMessage}"
+           TextColor="#A12D26" />
+
+                <CollectionView Grid.Row="3"
+                                ItemsSource="{Binding Foods}"
+                                EmptyView="No foods found.">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="4"
+                                         HorizontalItemSpacing="16" VerticalItemSpacing="16" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Food">
+                            <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 16" Padding="12">
+                                <VerticalStackLayout Spacing="10">
+                                    <Grid HeightRequest="120" BackgroundColor="#EDF1E8">
+                                        <Label Text="&#x1F34E;" FontSize="36" HorizontalOptions="Center" VerticalOptions="Center" />
+                                        <Image x:Name="FoodCardImage" Source="{Binding Image_url}" Aspect="AspectFill" />
+                                    </Grid>
+                                    <Label Text="{Binding Name}" TextColor="#253D30" FontSize="16"
+                                           FontFamily="OpenSansSemibold" LineBreakMode="TailTruncation" />
+                                    <Button Text="Show details" IsEnabled="False"
+                                            SemanticProperties.Description="Food details are not available yet" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
             </Grid>
         </ContentView>
     </Grid>

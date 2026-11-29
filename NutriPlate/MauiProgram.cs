@@ -19,8 +19,10 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddTransient<AuthPage>();
+        builder.Services.AddTransient<NutriPlate.ViewModels.FoodsViewModel>();
+        builder.Services.AddTransient<FoodsPage>();
 
-		builder.Services.AddSingleton(_ => new Supabase.Client(
+        builder.Services.AddSingleton(_ => new Supabase.Client(
 			"https://qmvduxajjbhzuhtbmiza.supabase.co",
 			"sb_publishable_v-LIxllxtS0nQSLhfSvtJQ_RnrGLRLj",
 			new Supabase.SupabaseOptions { AutoConnectRealtime = true, AutoRefreshToken = true, SessionHandler = new Services.SecureSessionPersistence() }));
