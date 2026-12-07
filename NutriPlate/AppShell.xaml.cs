@@ -6,5 +6,6 @@ public partial class AppShell : Shell
 	{
 		InitializeComponent();
 		Routing.RegisterRoute("auth", typeof(AuthPage));
+		Routing.RegisterRoute("food-details", typeof(FoodDetailsPage));
 	}
 }

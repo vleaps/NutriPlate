@@ -2,15 +2,69 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:NutriPlate.Controls"
+             xmlns:viewmodels="clr-namespace:NutriPlate.ViewModels"
              x:Class="NutriPlate.NutritionalProfilePage"
-             Title="Nutritional Profile"
-             Background="#F8F7F1">
+             x:DataType="viewmodels:NutritionProfileViewModel"
+             Title="Nutritional Profile" Background="#F8F7F1">
+    <ContentPage.Resources>
+        <Style x:Key="ProfileLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#253D30" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        </Style>
+        <Style x:Key="ProfileEntry" TargetType="Entry">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#253D30" />
+            <Setter Property="PlaceholderColor" Value="#66756A" />
+        </Style>
+    </ContentPage.Resources>
     <Grid ColumnDefinitions="240,*">
         <controls:Sidebar CurrentRoute="NutritionalProfile" />
-        <ContentView Grid.Column="1">
-            <Grid>
-                <Label Text="Nutritional profile" TextColor="#596B5D" FontSize="16" Margin="0,0,0,12" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-            </Grid>
-        </ContentView>
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="32" Spacing="12" MaximumWidthRequest="720">
+                <Label Text="Nutritional profile" FontSize="28" FontFamily="OpenSansSemibold" TextColor="#253D30" />
+                <Label Text="Set your daily goals and dietary needs. Leave a target empty if you haven't set one." TextColor="#596B5D" />
+                <Label Text="Daily progress" FontSize="20" FontFamily="OpenSansSemibold" TextColor="#253D30" Margin="0,12,0,0" />
+                <Label Text="Current / target. Current values will appear when tracking is available." TextColor="#596B5D" />
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16">
+                        <VerticalStackLayout Spacing="4"><Label Text="Calories" TextColor="#596B5D" /><HorizontalStackLayout Spacing="4"><Label Text="&#x2014; /" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /><Label Text="{Binding SavedCalorieTarget}" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /></HorizontalStackLayout></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16">
+                        <VerticalStackLayout Spacing="4"><Label Text="Protein" TextColor="#596B5D" /><HorizontalStackLayout Spacing="4"><Label Text="&#x2014; /" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /><Label Text="{Binding SavedProteinTarget}" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /></HorizontalStackLayout></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16">
+                        <VerticalStackLayout Spacing="4"><Label Text="Carbohydrates" TextColor="#596B5D" /><HorizontalStackLayout Spacing="4"><Label Text="&#x2014; /" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /><Label Text="{Binding SavedCarbohydrateTarget}" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /></HorizontalStackLayout></VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16">
+                        <VerticalStackLayout Spacing="4"><Label Text="Fat" TextColor="#596B5D" /><HorizontalStackLayout Spacing="4"><Label Text="&#x2014; /" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /><Label Text="{Binding SavedFatTarget}" TextColor="#253D30" FontSize="20" FontFamily="OpenSansSemibold" /></HorizontalStackLayout></VerticalStackLayout>
+                    </Border>
+                </Grid>
+                <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#315D45" />
+                <Label Text="{Binding Message}" TextColor="DarkGreen" />
+                <Button Text="Reload profile" Command="{Binding RetryCommand}" BackgroundColor="White" TextColor="#315D45" HorizontalOptions="Start" />
+                <VerticalStackLayout IsEnabled="{Binding CanSave}" Spacing="8">
+                    <Label Text="Daily targets" FontSize="20" Style="{StaticResource ProfileLabel}" />
+                    <Label Text="Calories (kcal)" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding CalorieTarget}" Keyboard="Numeric" Placeholder="Not set" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Protein (g)" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding ProteinTarget}" Keyboard="Numeric" Placeholder="Not set" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Carbohydrates (g)" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding CarbohydrateTarget}" Keyboard="Numeric" Placeholder="Not set" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Fat (g)" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding FatTarget}" Keyboard="Numeric" Placeholder="Not set" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Meals per day" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding MealsPerDay}" Keyboard="Numeric" Placeholder="Not set" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Dietary needs" FontSize="20" Margin="0,12,0,0" Style="{StaticResource ProfileLabel}" />
+                    <Label Text="Separate items with commas." TextColor="#596B5D" />
+                    <Label Text="Dietary preferences" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding Preferences}" Placeholder="For example: vegetarian, vegan" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Allergies" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding Allergies}" Placeholder="For example: peanuts, milk" Style="{StaticResource ProfileEntry}" />
+                    <Label Text="Ingredients to avoid" Style="{StaticResource ProfileLabel}" />
+                    <Entry Text="{Binding AvoidedIngredients}" Placeholder="For example: mushrooms" Style="{StaticResource ProfileEntry}" />
+                </VerticalStackLayout>
+                <Button Text="Save profile" Command="{Binding SaveCommand}" BackgroundColor="#315D45" TextColor="White" CornerRadius="14" Margin="0,12,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>

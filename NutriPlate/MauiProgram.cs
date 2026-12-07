@@ -19,6 +19,8 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddTransient<AuthPage>();
+		builder.Services.AddTransient<NutriPlate.ViewModels.NutritionProfileViewModel>();
+		builder.Services.AddTransient<NutritionalProfilePage>();
         builder.Services.AddTransient<NutriPlate.ViewModels.FoodsViewModel>();
         builder.Services.AddTransient<FoodsPage>();
 

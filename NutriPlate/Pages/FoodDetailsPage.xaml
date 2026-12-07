@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:NutriPlate.Controls"
+             xmlns:vm="clr-namespace:NutriPlate.ViewModels"
+             x:Class="NutriPlate.FoodDetailsPage"
+             x:DataType="vm:FoodDetailsViewModel"
+             Title="Food details" Shell.NavBarIsVisible="False" Background="#F8F7F1">
+    <ContentPage.Resources>
+        <Style x:Key="DetailTitle" TargetType="Label">
+            <Setter Property="TextColor" Value="#253D30" />
+            <Setter Property="FontFamily" Value="OpenSansSemibold" />
+        </Style>
+    </ContentPage.Resources>
+    <Grid ColumnDefinitions="240,*">
+        <controls:Sidebar CurrentRoute="FoodsPage" />
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="32" Spacing="16" MaximumWidthRequest="720">
+                <Button Text="← Back to foods" Clicked="OnBackClicked" BackgroundColor="Transparent" TextColor="#315D45" HorizontalOptions="Start" />
+                <Label Text="{Binding Message}" TextColor="#A12D26" />
+                <VerticalStackLayout IsVisible="{Binding HasFood}" Spacing="16">
+                    <Grid HeightRequest="220" BackgroundColor="#EDF1E8">
+                        <Label Text="&#x1F34E;" FontSize="48" HorizontalOptions="Center" VerticalOptions="Center" />
+                        <Image Source="{Binding ImageUrl}" Aspect="AspectFit" />
+                    </Grid>
+                    <Label Text="{Binding Name}" FontSize="28" Style="{StaticResource DetailTitle}" />
+                    <Label Text="{Binding Category}" TextColor="#596B5D" FontSize="16" />
+                    <Label Text="Nutritional information per 100 g" FontSize="20" Style="{StaticResource DetailTitle}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                        <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16"><VerticalStackLayout><Label Text="Calories" TextColor="#596B5D" /><Label Text="{Binding Calories}" FontSize="20" Style="{StaticResource DetailTitle}" /></VerticalStackLayout></Border>
+                        <Border Grid.Column="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16"><VerticalStackLayout><Label Text="Protein" TextColor="#596B5D" /><Label Text="{Binding Protein}" FontSize="20" Style="{StaticResource DetailTitle}" /></VerticalStackLayout></Border>
+                        <Border Grid.Row="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16"><VerticalStackLayout><Label Text="Carbohydrates" TextColor="#596B5D" /><Label Text="{Binding Carbohydrates}" FontSize="20" Style="{StaticResource DetailTitle}" /></VerticalStackLayout></Border>
+                        <Border Grid.Row="1" Grid.Column="1" BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 14" Padding="16"><VerticalStackLayout><Label Text="Fat" TextColor="#596B5D" /><Label Text="{Binding Fat}" FontSize="20" Style="{StaticResource DetailTitle}" /></VerticalStackLayout></Border>
+                    </Grid>
+                    <Label Text="Allergens" FontSize="18" Style="{StaticResource DetailTitle}" />
+                    <Label Text="{Binding Allergens}" TextColor="#596B5D" />
+                    <Label Text="Dietary labels" FontSize="18" Style="{StaticResource DetailTitle}" />
+                    <Label Text="{Binding DietaryLabels}" TextColor="#596B5D" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

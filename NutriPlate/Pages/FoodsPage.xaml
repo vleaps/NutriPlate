@@ -11,24 +11,35 @@
     <Grid ColumnDefinitions="240,*">
         <controls:Sidebar CurrentRoute="FoodsPage" />
         <ContentView Grid.Column="1">
-            <Grid Padding="32" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="12">
+            <Grid Padding="32" RowDefinitions="Auto,Auto,Auto,Auto,*" RowSpacing="12">
                 <Label Text="Foods"
            FontSize="28"
            FontFamily="OpenSansSemibold"
            TextColor="#253D30" />
 
-                <ActivityIndicator Grid.Row="1"
+                <Grid Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                    <SearchBar Grid.ColumnSpan="2" Placeholder="Search foods" Text="{Binding SearchText}" BackgroundColor="White" TextColor="#253D30" PlaceholderColor="#66756A" SemanticProperties.Description="Search foods by name" />
+                    <Grid Grid.Row="1">
+                        <Picker Title="Categories" TitleColor="Black" ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" BackgroundColor="White" TextColor="#253D30" SemanticProperties.Description="Filter foods by category" />
+                        <Label Text="&#x25BE;" InputTransparent="True" TextColor="#315D45" FontSize="18" HorizontalOptions="End" VerticalOptions="Center" Margin="0,25,12,0" />
+                    </Grid>
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Picker Title="Dietary labels" TitleColor="Black" ItemsSource="{Binding DietaryLabels}" SelectedItem="{Binding SelectedDietaryLabel}" BackgroundColor="White" TextColor="#253D30" SemanticProperties.Description="Filter foods by dietary label" />
+                        <Label Text="&#x25BE;" InputTransparent="True" TextColor="#315D45" FontSize="18" HorizontalOptions="End" VerticalOptions="Center" Margin="0,25,12,0" />
+                    </Grid>
+                </Grid>
+                <ActivityIndicator Grid.Row="2"
                        IsRunning="{Binding IsLoading}"
                        IsVisible="{Binding IsLoading}"
                        Color="#315D45" />
 
-                <Label Grid.Row="2"
+                <Label Grid.Row="3"
            Text="{Binding ErrorMessage}"
            TextColor="#A12D26" />
 
-                <CollectionView Grid.Row="3"
+                <CollectionView Grid.Row="4"
                                 ItemsSource="{Binding Foods}"
-                                EmptyView="No foods found.">
+                                EmptyView="No foods match your filters.">
                     <CollectionView.ItemsLayout>
                         <GridItemsLayout Orientation="Vertical" Span="4"
                                          HorizontalItemSpacing="16" VerticalItemSpacing="16" />
@@ -44,8 +55,8 @@
                                     </Grid>
                                     <Label Text="{Binding Name}" TextColor="#253D30" FontSize="16"
                                            FontFamily="OpenSansSemibold" LineBreakMode="TailTruncation" />
-                                    <Button Text="Show details" IsEnabled="False"
-                                            SemanticProperties.Description="Food details are not available yet" />
+                                    <Button Text="Show details" Clicked="OnFoodDetailsClicked"
+                                            SemanticProperties.Description="Show food details" />
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>
