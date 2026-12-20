@@ -2,15 +2,117 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:NutriPlate.Controls"
-             x:Class="NutriPlate.MealsPage"
-             Title="Meals"
-             Background="#F8F7F1">
+             xmlns:models="clr-namespace:NutriPlate.Models"
+             xmlns:vm="clr-namespace:NutriPlate.ViewModels"
+             x:Class="NutriPlate.MealsPage" x:DataType="vm:RecipesViewModel"
+             Title="Meals" Background="#F8F7F1">
+    <ContentPage.Resources>
+        <Style TargetType="Label"><Setter Property="TextColor" Value="#253D30" /></Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#253D30" />
+            <Setter Property="PlaceholderColor" Value="#596B5D" />
+            <Setter Property="BackgroundColor" Value="White" />
+        </Style>
+    </ContentPage.Resources>
     <Grid ColumnDefinitions="240,*">
         <controls:Sidebar CurrentRoute="MealsPage" />
-        <ContentView Grid.Column="1">
-            <Grid>
-                <Label Text="meals page" TextColor="#596B5D" FontSize="16" Margin="0,0,0,12" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
+        <Grid Grid.Column="1" Padding="32,24" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <Label Text="{Binding Heading}" FontSize="28" FontFamily="OpenSansSemibold" />
+                <Button Grid.Column="1" Text="Create recipe" Command="{Binding CreateCommand}" IsVisible="{Binding IsBrowsing}" />
+                <Button Grid.Column="1" Text="Back to recipes" Command="{Binding BrowseCommand}" IsVisible="{Binding CanGoBack}" />
             </Grid>
-        </ContentView>
+            <HorizontalStackLayout Grid.Row="1" Spacing="8">
+                <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#315D45" />
+                <Label Text="{Binding Message}" VerticalOptions="Center" />
+                <Button Text="Retry" Command="{Binding RetryCommand}" IsVisible="{Binding CanRetry}" />
+            </HorizontalStackLayout>
+            <CollectionView Grid.Row="2" IsVisible="{Binding IsBrowsing}" ItemsSource="{Binding Recipes}"
+                            SelectionMode="Single" SelectedItem="{Binding SelectedRecipe, Mode=TwoWay}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Recipe">
+                        <Border Margin="0,0,0,8" Stroke="#DCE5D9" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 12">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                <Label Text="{Binding ListName}" FontFamily="OpenSansSemibold" FontSize="18" />
+                                <Label Grid.Column="1" Text="{Binding Portions, StringFormat='Portions: {0}'}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <ScrollView Grid.Row="2" IsVisible="{Binding IsViewing}" IsEnabled="{Binding CanInteract}">
+                <VerticalStackLayout BindingContext="{Binding SelectedRecipe, x:DataType=vm:RecipesViewModel}" x:DataType="models:Recipe" Spacing="10">
+                    <Image Source="{Binding ImageUrl}" IsVisible="{Binding HasImage}" HeightRequest="160" Aspect="AspectFit" HorizontalOptions="Start" />
+                    <Label Text="{Binding Portions, StringFormat='Portions: {0}'}" />
+                    <Label Text="Nutrition per portion" FontSize="20" FontFamily="OpenSansSemibold" />
+                    <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 12" Padding="16">
+                        <Grid BindingContext="{Binding NutritionPerPortion, x:DataType=models:Recipe}" x:DataType="models:NutritionalValues"
+                              ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="12">
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label Text="Calories (kcal)" TextColor="#596B5D" />
+                                <Label Text="{Binding Calories, StringFormat='{0:0.##}', TargetNullValue='Unavailable'}" FontSize="18" FontFamily="OpenSansSemibold" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                                <Label Text="Protein (g)" TextColor="#596B5D" />
+                                <Label Text="{Binding Protein, StringFormat='{0:0.##}', TargetNullValue='Unavailable'}" FontSize="18" FontFamily="OpenSansSemibold" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                                <Label Text="Carbs (g)" TextColor="#596B5D" />
+                                <Label Text="{Binding Carbohydrates, StringFormat='{0:0.##}', TargetNullValue='Unavailable'}" FontSize="18" FontFamily="OpenSansSemibold" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                                <Label Text="Fat (g)" TextColor="#596B5D" />
+                                <Label Text="{Binding Fat, StringFormat='{0:0.##}', TargetNullValue='Unavailable'}" FontSize="18" FontFamily="OpenSansSemibold" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                    <Label Text="Ingredients" FontSize="20" FontFamily="OpenSansSemibold" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Ingredients}" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:RecipeIngredient"><Label Text="{Binding Description}" /></DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button x:Name="FinishRecipeButton" Text="Finish adding ingredients" HorizontalOptions="Start" IsVisible="{Binding IsUnfinished}" />
+                    <Label Text="Preparation" FontSize="20" FontFamily="OpenSansSemibold" />
+                    <Label Text="{Binding StepsText}" />
+                    <Button x:Name="EditRecipeButton" Text="Edit recipe" HorizontalOptions="Start" />
+                    <Button Text="Delete recipe" Clicked="OnDeleteRecipeClicked" HorizontalOptions="Start"
+                            BackgroundColor="#953C32" TextColor="White" Margin="0,12,0,0" />
+                </VerticalStackLayout>
+            </ScrollView>
+            <ScrollView Grid.Row="2" IsVisible="{Binding IsCreating}" IsEnabled="{Binding CanInteract}">
+                <VerticalStackLayout Spacing="8" MaximumWidthRequest="720" HorizontalOptions="Fill">
+                    <Label Text="Recipe name" />
+                    <Entry IsReadOnly="{Binding DetailsLocked}" Text="{Binding Name}" />
+                    <Label Text="Number of portions" />
+                    <Entry IsReadOnly="{Binding DetailsLocked}" Text="{Binding PortionsText}" Keyboard="Numeric" />
+                    <Label Text="Image URL (optional)" />
+                    <Entry IsReadOnly="{Binding DetailsLocked}" Text="{Binding ImageUrl}" Keyboard="Url" />
+                    <Label Text="Ingredients" FontSize="20" FontFamily="OpenSansSemibold" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="2*,*,Auto" ColumnSpacing="8">
+                        <Picker Title="Choose a food" ItemsSource="{Binding Foods}" SelectedItem="{Binding SelectedFood}"
+                                ItemDisplayBinding="{Binding Name, x:DataType=models:Food}" TextColor="#253D30" TitleColor="#596B5D" BackgroundColor="White" />
+                        <Entry Grid.Column="1" Text="{Binding GramsText}" Placeholder="Grams" Keyboard="Numeric" />
+                        <Button Grid.Column="2" Text="Add" Command="{Binding AddCommand}" />
+                    </Grid>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding DraftIngredients}" Spacing="4">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DraftIngredient">
+                                <Grid ColumnDefinitions="*,100,Auto,Auto" ColumnSpacing="8">
+                                    <Label Text="{Binding Name}" VerticalOptions="Center" />
+                                    <Entry Grid.Column="1" Text="{Binding GramsText, Mode=TwoWay}" Keyboard="Numeric"
+                                           SemanticProperties.Description="{Binding Name, StringFormat='{0} quantity in grams'}" />
+                                    <Label Grid.Column="2" Text="g" VerticalOptions="Center" />
+                                    <Button Grid.Column="3" Text="Remove" Clicked="OnRemoveIngredientClicked" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Text="Preparation steps (one per line)" Margin="0,8,0,0" />
+                    <Editor IsReadOnly="{Binding DetailsLocked}" Text="{Binding Steps}" AutoSize="TextChanges" MinimumHeightRequest="90" BackgroundColor="White" TextColor="#253D30" />
+                    <Button Text="{Binding SaveLabel}" Command="{Binding SaveCommand}" HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
     </Grid>
 </ContentPage>

@@ -23,6 +23,11 @@ public static class MauiProgram
 		builder.Services.AddTransient<NutritionalProfilePage>();
         builder.Services.AddTransient<NutriPlate.ViewModels.FoodsViewModel>();
         builder.Services.AddTransient<FoodsPage>();
+        builder.Services.AddTransient<Services.RecipeService>();
+        builder.Services.AddTransient<ViewModels.RecipesViewModel>();
+        builder.Services.AddTransient<MealsPage>();
+        builder.Services.AddTransient<ViewModels.MealPlannerViewModel>();
+        builder.Services.AddTransient<MealPlannerPage>();
 
         builder.Services.AddSingleton(_ => new Supabase.Client(
 			"https://qmvduxajjbhzuhtbmiza.supabase.co",
@@ -40,4 +45,3 @@ public static class MauiProgram
 		return builder.Build();
 	}
 }
-

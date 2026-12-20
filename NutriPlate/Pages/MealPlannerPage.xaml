@@ -2,15 +2,52 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:NutriPlate.Controls"
-             x:Class="NutriPlate.MealPlannerPage"
-             Title="Meal Planner"
-             Background="#F8F7F1">
+             xmlns:models="clr-namespace:NutriPlate.Models"
+             xmlns:vm="clr-namespace:NutriPlate.ViewModels"
+             x:Class="NutriPlate.MealPlannerPage" x:DataType="vm:MealPlannerViewModel"
+             Title="Meal planner" Background="#F8F7F1">
+    <ContentPage.Resources>
+        <Style TargetType="Label"><Setter Property="TextColor" Value="#253D30" /></Style>
+    </ContentPage.Resources>
     <Grid ColumnDefinitions="240,*">
         <controls:Sidebar CurrentRoute="MealsPlannerPage" />
-        <ContentView Grid.Column="1">
-            <Grid>
-                <Label Text="meals planner" TextColor="#596B5D" FontSize="16" Margin="0,0,0,12" VerticalTextAlignment="Center" HorizontalTextAlignment="Center"/>
-            </Grid>
-        </ContentView>
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Padding="32,24" Spacing="12">
+                <Label Text="Daily meal planner" FontSize="28" FontFamily="OpenSansSemibold" />
+                <Label Text="Build today’s meals from your recipes and daily targets. Allergy matching uses the ingredient names and allergen tags saved in Foods. Check product labels for allergens and cross-contact." />
+                <Button Text="Generate daily plan" Command="{Binding GenerateCommand}" HorizontalOptions="Start" />
+                <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#315D45" />
+                <Label Text="{Binding Message}" />
+                <ContentView IsVisible="{Binding HasPlan}">
+                    <VerticalStackLayout BindingContext="{Binding Plan, x:DataType=vm:MealPlannerViewModel}" x:DataType="models:DailyMealPlan" Spacing="10">
+                        <Label Text="{Binding Date, StringFormat='{0:D}'}" FontSize="20" FontFamily="OpenSansSemibold" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meals}" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:PlannedMeal">
+                                    <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 12" Padding="16">
+                                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
+                                            <Label Text="{Binding Number, StringFormat='Meal {0}'}" TextColor="#596B5D" />
+                                            <Label Grid.Row="1" Text="{Binding RecipeName}" FontSize="18" FontFamily="OpenSansSemibold" />
+                                            <Label Grid.Column="1" Grid.RowSpan="2" Text="{Binding Serving}" VerticalOptions="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="Daily totals / targets" FontSize="20" FontFamily="OpenSansSemibold" Margin="0,10,0,0" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Targets}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:DailyTarget">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <Label Text="{Binding Name}" />
+                                        <Label Grid.Column="1" Text="{Binding Comparison}" FontFamily="OpenSansSemibold" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </ContentView>
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>

@@ -1,9 +1,20 @@
+using NutriPlate.ViewModels;
+
 namespace NutriPlate;
 
 public partial class MealPlannerPage : ContentPage
 {
-    public MealPlannerPage()
+    private readonly MealPlannerViewModel planner;
+
+    public MealPlannerPage(MealPlannerViewModel planner)
     {
         InitializeComponent();
+        BindingContext = this.planner = planner;
+    }
+
+    protected override void OnDisappearing()
+    {
+        planner.Clear();
+        base.OnDisappearing();
     }
 }

@@ -13,7 +13,7 @@ public class NutritionProfile : BaseModel
     [Column("carbohydrate_target")] public decimal? CarbohydrateTarget { get; set; }
     [Column("fat_target")] public decimal? FatTarget { get; set; }
     [Column("dietary_preferences")] public string[] DietaryPreferences { get; set; } = [];
-    [Column("allergies")] public string[] Allergies { get; set; } = [];
+    [Column("allergies")] public string[]? Allergies { get; set; }
     [Column("avoided_ingredients")] public string[] AvoidedIngredients { get; set; } = [];
     [Column("meals_per_day")] public int? MealsPerDay { get; set; }
 }

@@ -1,4 +1,4 @@
-﻿using Supabase.Postgrest.Attributes;
+using Supabase.Postgrest.Attributes;
 using Supabase.Postgrest.Models;
 
 namespace NutriPlate.Models
@@ -19,19 +19,19 @@ namespace NutriPlate.Models
         public string Category { get; set; } = string.Empty;
 
         [Column("calories")]
-        public float Calories { get; set; }
+        public float? Calories { get; set; }
 
         [Column("protein")]
-        public float Protein { get; set; }
+        public float? Protein { get; set; }
 
         [Column("carbohydrates")]
-        public float Carbohydrates { get; set; }
+        public float? Carbohydrates { get; set; }
 
         [Column("fat")]
-        public float Fat { get; set; }
+        public float? Fat { get; set; }
 
-        [Column("alergens")]
-        public string[] Alergens { get; set; } = [];
+        [Column("allergens")]
+        public string[]? Allergens { get; set; }
 
         [Column("dietary_labels")]
         public string[] Dietary_labels { get; set; } = [];

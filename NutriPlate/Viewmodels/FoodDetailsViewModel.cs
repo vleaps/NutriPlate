@@ -15,7 +15,7 @@ public sealed class FoodDetailsViewModel : BindableObject
     public string Protein => Format(food?.Protein, "g");
     public string Carbohydrates => Format(food?.Carbohydrates, "g");
     public string Fat => Format(food?.Fat, "g");
-    public string Allergens => Join(food?.Alergens);
+    public string Allergens => Join(food?.Allergens);
     public string DietaryLabels => Join(food?.Dietary_labels);
 
     public void ShowFood(Food? selectedFood)
