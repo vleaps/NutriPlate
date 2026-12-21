@@ -26,6 +26,7 @@ public static class MauiProgram
         builder.Services.AddTransient<Services.RecipeService>();
         builder.Services.AddTransient<ViewModels.RecipesViewModel>();
         builder.Services.AddTransient<MealsPage>();
+        builder.Services.AddTransient<Services.MealPlanStore>();
         builder.Services.AddTransient<ViewModels.MealPlannerViewModel>();
         builder.Services.AddTransient<MealPlannerPage>();
 

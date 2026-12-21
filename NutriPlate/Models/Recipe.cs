@@ -26,26 +26,25 @@ public sealed class Recipe : BaseModel
     public List<IngredientCount>? IngredientCounts { get; set; }
 
     [JsonIgnore]
-    public NutritionalValues NutritionPerPortion
+    public NutritionalValues NutritionPerPortion => CalculateNutritionPerPortion();
+
+    public NutritionalValues CalculateNutritionPerPortion()
     {
-        get
+        if (Portions <= 0 || Ingredients.Count == 0) return NutritionalValues.Unavailable;
+
+        double? calories = 0, protein = 0, carbs = 0, fat = 0;
+        foreach (var ingredient in Ingredients)
         {
-            if (Portions <= 0 || Ingredients.Count == 0) return NutritionalValues.Unavailable;
+            if (ingredient.Food is not { } food || ingredient.Grams <= 0)
+                return NutritionalValues.Unavailable;
 
-            double? calories = 0, protein = 0, carbs = 0, fat = 0;
-            foreach (var ingredient in Ingredients)
-            {
-                if (ingredient.Food is not { } food || ingredient.Grams <= 0)
-                    return NutritionalValues.Unavailable;
-
-                var hundredsOfGrams = (double)ingredient.Grams / 100;
-                calories += food.Calories * hundredsOfGrams;
-                protein += food.Protein * hundredsOfGrams;
-                carbs += food.Carbohydrates * hundredsOfGrams;
-                fat += food.Fat * hundredsOfGrams;
-            }
-            return new(calories / Portions, protein / Portions, carbs / Portions, fat / Portions);
+            var hundredsOfGrams = (double)ingredient.Grams / 100;
+            calories += food.Calories * hundredsOfGrams;
+            protein += food.Protein * hundredsOfGrams;
+            carbs += food.Carbohydrates * hundredsOfGrams;
+            fat += food.Fat * hundredsOfGrams;
         }
+        return new(calories / Portions, protein / Portions, carbs / Portions, fat / Portions);
     }
 
     [JsonIgnore]

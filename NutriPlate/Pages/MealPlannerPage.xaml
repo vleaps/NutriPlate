@@ -15,7 +15,11 @@
             <VerticalStackLayout Padding="32,24" Spacing="12">
                 <Label Text="Daily meal planner" FontSize="28" FontFamily="OpenSansSemibold" />
                 <Label Text="Build today’s meals from your recipes and daily targets. Allergy matching uses the ingredient names and allergen tags saved in Foods. Check product labels for allergens and cross-contact." />
-                <Button Text="Generate daily plan" Command="{Binding GenerateCommand}" HorizontalOptions="Start" />
+                <HorizontalStackLayout Spacing="8">
+                    <Button Text="Generate daily plan" Command="{Binding GenerateCommand}" />
+                    <Button Text="Save plan" Command="{Binding SaveCommand}" IsVisible="{Binding CanOfferSave}" />
+                    <Button Text="Retry load" Command="{Binding LoadCommand}" IsVisible="{Binding LoadFailed}" />
+                </HorizontalStackLayout>
                 <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" Color="#315D45" />
                 <Label Text="{Binding Message}" />
                 <ContentView IsVisible="{Binding HasPlan}">
@@ -23,10 +27,10 @@
                         <Label Text="{Binding Date, StringFormat='{0:D}'}" FontSize="20" FontFamily="OpenSansSemibold" />
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Meals}" Spacing="8">
                             <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="models:PlannedMeal">
+                                <DataTemplate x:DataType="models:Meal">
                                     <Border BackgroundColor="White" Stroke="#DCE5D9" StrokeShape="RoundRectangle 12" Padding="16">
                                         <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12">
-                                            <Label Text="{Binding Number, StringFormat='Meal {0}'}" TextColor="#596B5D" />
+                                            <Label Text="{Binding MealType}" TextColor="#596B5D" />
                                             <Label Grid.Row="1" Text="{Binding RecipeName}" FontSize="18" FontFamily="OpenSansSemibold" />
                                             <Label Grid.Column="1" Grid.RowSpan="2" Text="{Binding Serving}" VerticalOptions="Center" />
                                         </Grid>

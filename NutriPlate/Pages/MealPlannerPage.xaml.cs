@@ -12,6 +12,12 @@ public partial class MealPlannerPage : ContentPage
         BindingContext = this.planner = planner;
     }
 
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await planner.OpenAsync();
+    }
+
     protected override void OnDisappearing()
     {
         planner.Clear();

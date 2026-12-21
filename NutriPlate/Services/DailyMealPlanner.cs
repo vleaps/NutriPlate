@@ -9,7 +9,7 @@ public static class DailyMealPlanner
     private static readonly double[] PortionSizes = [1, 0.5, 1.5, 2];
     private static readonly NutritionalValues Zero = new(0, 0, 0, 0);
 
-    public static DailyMealPlan Generate(NutritionProfile profile, IEnumerable<Recipe> recipes, DateOnly date, CancellationToken token)
+    public static DailyMealPlan GeneratePlan(NutritionProfile profile, IEnumerable<Recipe> recipes, DateOnly date, CancellationToken token)
     {
         if (profile.Allergies == null || profile.Allergies.Any(a => string.IsNullOrWhiteSpace(a) || Normalize(a).Length == 0))
             throw new PlannerInputException("Open Nutritional Profile, review your allergies and save before generating a plan.");
@@ -28,14 +28,14 @@ public static class DailyMealPlanner
             token.ThrowIfCancellationRequested();
             if (recipe.IsUnfinished || recipe.IngredientCounts is not [{ Count: var fullCount }] ||
                 fullCount != recipe.Ingredients.Count || !recipe.Ingredients.All(i => Allowed(i.Food, allergies, avoided))) continue;
-            var nutrition = recipe.NutritionPerPortion;
+            var nutrition = recipe.CalculateNutritionPerPortion();
             if (double.IsFinite(Score(nutrition, goals, 1))) choices.Add((recipe, nutrition));
         }
 
         if (choices.Count < count)
             throw new PlannerInputException($"Your profile calls for {count} meals. {choices.Count} recipes qualify after checking allergies, ingredients, and targets. Add more matching recipes or change meals per day.");
 
-        var meals = new List<PlannedMeal>(count);
+        var meals = new List<Meal>(count);
         var totals = Zero;
         for (var slot = 1; slot <= count; slot++)
         {
@@ -58,12 +58,10 @@ public static class DailyMealPlanner
 
             var choice = choices[bestIndex];
             choices.RemoveAt(bestIndex);
-            meals.Add(new(slot, choice.Recipe.Name, bestPortions, Add(Zero, choice.Nutrition, bestPortions)));
+            meals.Add(new($"Meal {slot}", bestPortions, choice.Recipe.Id, choice.Recipe.Name, choice.Nutrition));
             totals = Add(totals, choice.Nutrition, bestPortions);
         }
-        return new(date, meals, (DailyTarget[])[
-            new("Calories", "kcal", totals.Calories, goals.Calories), new("Protein", "g", totals.Protein, goals.Protein),
-            new("Carbs", "g", totals.Carbohydrates, goals.Carbohydrates), new("Fat", "g", totals.Fat, goals.Fat)]);
+        return new DailyMealPlan(date, meals, goals);
     }
 
     private static NutritionalValues Add(NutritionalValues total, NutritionalValues meal, double portions) =>
